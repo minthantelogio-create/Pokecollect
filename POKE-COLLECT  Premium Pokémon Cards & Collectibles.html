@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>POKE-COLLECT | Premium Pokémon Cards & Collectibles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --void:   #080C14; --deep:   #0D1320; --navy:   #111828;
+      --panel:  #151D2E; --surface:#1A2338; --edge:   #202B40;
+      --yellow: #FFCB05; --ydim:   rgba(255,203,5,.12); --yglow: rgba(255,203,5,.06);
+      --red:    #E33535; --rdim:   rgba(227,53,53,.12);
+      --green:  #2ECC71; --blue:   #4FC3F7;
+      --white:  #FFFFFF; --text:   #E8EDF5; --muted:  #6B7A99; --border: rgba(255,255,255,.06);
+      --display:'Barlow Condensed',sans-serif; --body:'DM Sans',sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--void); color: var(--text); overflow-x: hidden; line-height: 1.5; }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: var(--deep); } ::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 3px; }
+
+    /* TOPBAR MARQUEE */
+    .topbar { background: var(--yellow); overflow: hidden; padding: 7px 0; }
+    .topbar-inner { display: flex; width: max-content; animation: marquee 35s linear infinite; }
+    .topbar-inner span { white-space: nowrap; padding: 0 30px; font-family: var(--display); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--void); }
+    .topbar-inner span.dot { color: var(--red); padding: 0 6px; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* HEADER */
+    header { position: sticky; top: 0; z-index: 500; background: rgba(8,12,20,.98); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .hdr { max-width: 1440px; margin: 0 auto; padding: 0 36px; display: flex; align-items: center; gap: 20px; height: 70px; }
+    .logo { text-decoration: none; flex-shrink: 0; }
+    .logo-mark { font-family: var(--display); font-size: 1.65rem; font-weight: 900; letter-spacing: .05em; background: linear-gradient(135deg, var(--yellow), #FFE566); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; display: block; }
+    .logo-sub { font-size: .5rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); display: block; }
+    .search-row { flex: 1; max-width: 520px; display: flex; background: var(--surface); border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; transition: border-color .2s; }
+    .search-row:focus-within { border-color: var(--yellow); }
+    .search-row input { flex: 1; padding: 11px 16px; background: transparent; border: none; font-family: var(--body); font-size: .88rem; color: var(--text); outline: none; }
+    .search-row input::placeholder { color: var(--muted); }
+    .search-row button { background: var(--yellow); border: none; padding: 0 20px; color: var(--void); font-family: var(--display); font-size: .9rem; font-weight: 800; letter-spacing: .04em; cursor: pointer; transition: background .2s; }
+    .search-row button:hover { background: #FFD700; }
+    .hdr-acts { display: flex; gap: 10px; align-items: center; margin-left: auto; }
+    .hbtn { display: flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--edge); color: var(--text); padding: 8px 16px; border-radius: 9px; font-family: var(--body); font-size: .82rem; font-weight: 500; cursor: pointer; transition: all .2s; text-decoration: none; }
+    .hbtn:hover { border-color: var(--yellow); color: var(--yellow); }
+    .hbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .cart-hbtn { background: var(--yellow) !important; color: var(--void) !important; border-color: var(--yellow) !important; font-weight: 700 !important; position: relative; }
+    .cart-hbtn:hover { background: #FFD700 !important; }
+    .cart-pill { position: absolute; top: -7px; right: -7px; background: var(--red); color: white; font-size: .62rem; font-weight: 800; min-width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+
+    /* CAT NAV */
+    .cat-nav { background: var(--deep); border-bottom: 1px solid var(--border); position: sticky; top: 70px; z-index: 499; }
+    .cat-inner { max-width: 1440px; margin: 0 auto; padding: 0 36px; display: flex; gap: 4px; overflow-x: auto; }
+    .cat-inner::-webkit-scrollbar { display: none; }
+    .ctab { padding: 13px 18px; font-family: var(--display); font-size: .88rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color .2s, border-color .2s; }
+    .ctab.active, .ctab:hover { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+    /* HERO */
+    .hero { background: var(--deep); min-height: 420px; display: flex; align-items: center; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 72% 50%, rgba(255,203,5,.08) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,77,255,.06) 0%, transparent 60%);
+    }
+    .hero-bg::after { content:''; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 80% 100% at 50% 100%, black 40%, transparent 100%); }
+    .hero-content { max-width: 1440px; margin: 0 auto; padding: 60px 36px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; position: relative; z-index: 2; width: 100%; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--ydim); border: 1px solid rgba(255,203,5,.22); padding: 5px 14px; border-radius: 6px; font-family: var(--display); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin-bottom: 1.4rem; }
+    .hero-pill::before { content:''; width:6px; height:6px; background:var(--yellow); border-radius:50%; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+    .hero-text h1 { font-family: var(--display); font-size: clamp(3.5rem,7vw,6.2rem); font-weight: 900; line-height: .95; text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem; }
+    .hero-text h1 span { color: var(--yellow); }
+    .hero-text p { font-size: .96rem; color: var(--muted); max-width: 440px; line-height: 1.7; margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-y { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: var(--void); padding: 13px 28px; border-radius: 10px; border: none; font-family: var(--display); font-size: 1rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all .25s; }
+    .btn-y:hover { background: #FFD700; transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(255,203,5,.4); }
+    .btn-o { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 13px 28px; border-radius: 10px; border: 1px solid var(--edge); font-family: var(--display); font-size: 1rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all .25s; }
+    .btn-o:hover { border-color: var(--yellow); color: var(--yellow); }
+    .hero-cards { display: flex; align-items: center; flex-shrink: 0; position: relative; height: 230px; width: 310px; }
+    .hcard { position: absolute; width: 130px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px -10px rgba(0,0,0,.6); border: 2px solid rgba(255,255,255,.12); transition: transform .4s ease; background: var(--surface); }
+    .hcard img { width: 100%; display: block; aspect-ratio: 7/9.5; object-fit: cover; }
+    .hcard:nth-child(1) { left: 0; transform: rotate(-9deg) translateY(10px); z-index: 1; }
+    .hcard:nth-child(2) { left: 50%; transform: translateX(-50%) rotate(-1deg); z-index: 3; width: 148px; }
+    .hcard:nth-child(3) { right: 0; transform: rotate(8deg) translateY(14px); z-index: 2; }
+    .hero-cards:hover .hcard:nth-child(1) { transform: rotate(-13deg) translateY(4px) translateX(-10px); }
+    .hero-cards:hover .hcard:nth-child(3) { transform: rotate(12deg) translateY(4px) translateX(10px); }
+
+    /* TRUST */
+    .trust { background: var(--panel); border-bottom: 1px solid var(--border); }
+    .trust-grid { max-width: 1440px; margin: 0 auto; padding: 0 36px; display: grid; grid-template-columns: repeat(4,1fr); }
+    .trust-item { padding: 20px 12px; display: flex; align-items: center; gap: 12px; border-right: 1px solid var(--border); }
+    .trust-item:last-child { border-right: none; }
+    .tico { width: 40px; height: 40px; flex-shrink: 0; background: var(--ydim); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .tico svg { width: 18px; height: 18px; stroke: var(--yellow); fill: none; stroke-width: 2; }
+    .t-title { font-family: var(--display); font-size: .88rem; font-weight: 700; color: var(--white); }
+    .t-sub { font-size: .72rem; color: var(--muted); }
+
+    /* SHOP LAYOUT */
+    .shop { max-width: 1440px; margin: 0 auto; padding: 36px 36px; display: grid; grid-template-columns: 240px 1fr; gap: 28px; }
+    .fcard { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .fcard h4 { font-family: var(--display); font-size: .88rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+    .fcard h4 svg { width: 13px; height: 13px; stroke: var(--yellow); fill: none; stroke-width: 2; }
+    .fi { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; }
+    .fi input[type=checkbox] { appearance: none; width: 16px; height: 16px; border: 1.5px solid var(--edge); border-radius: 4px; background: var(--surface); cursor: pointer; transition: all .2s; flex-shrink: 0; }
+    .fi input[type=checkbox]:checked { background: var(--yellow); border-color: var(--yellow); background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%23080C14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
+    .fi label { font-size: .83rem; color: var(--text); cursor: pointer; }
+
+    /* GRID */
+    .grid-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .grid-title { font-family: var(--display); font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+    .grid-title span { color: var(--yellow); }
+    .sort-sel { background: var(--surface); border: 1px solid var(--edge); color: var(--text); padding: 8px 14px; border-radius: 8px; font-family: var(--body); font-size: .82rem; cursor: pointer; }
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 18px; }
+
+    /* PRODUCT CARD */
+    .pcard { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; position: relative; transition: transform .28s, border-color .28s, box-shadow .28s; cursor: pointer; }
+    .pcard:hover { transform: translateY(-6px); border-color: rgba(255,203,5,.4); box-shadow: 0 24px 50px -12px rgba(0,0,0,.5), 0 0 0 1px rgba(255,203,5,.15); }
+    .pcard::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity .4s; z-index:1; pointer-events:none; border-radius:inherit; background: radial-gradient(ellipse 80% 30% at 50% 70%, rgba(255,203,5,.08), transparent); }
+    .pcard:hover::before { opacity: 1; }
+    .pbadge { position: absolute; top: 10px; left: 10px; z-index: 3; font-family: var(--display); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 6px; }
+    .b-sale { background: var(--red); color: white; }
+    .b-hot  { background: var(--yellow); color: var(--void); }
+    .b-rare { background: linear-gradient(135deg, #a855f7, #3b82f6); color: white; }
+    .b-new  { background: var(--green); color: var(--void); }
+    .pwish { position: absolute; top: 10px; right: 10px; z-index: 3; width: 30px; height: 30px; background: rgba(8,12,20,.7); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .2s; }
+    .pwish:hover { background: var(--red); border-color: var(--red); }
+    .pwish svg { width: 13px; height: 13px; stroke: var(--muted); fill: none; stroke-width: 2; }
+    .pwish:hover svg { stroke: white; }
+    .pimg { background: radial-gradient(ellipse at center, var(--surface) 0%, var(--deep) 100%); height: 200px; display: flex; align-items: center; justify-content: center; padding: 14px; position: relative; overflow: hidden; }
+    .pimg::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 60% 50% at 50% 120%, rgba(255,203,5,.1) 0%, transparent 70%); pointer-events: none; }
+    .pimg img { max-width: 128px; max-height: 170px; object-fit: contain; position: relative; z-index: 1; transition: transform .35s ease, filter .35s; filter: drop-shadow(0 8px 18px rgba(0,0,0,.5)); }
+    .pcard:hover .pimg img { transform: scale(1.08) translateY(-4px); filter: drop-shadow(0 18px 28px rgba(255,203,5,.25)); }
+    .pbody { padding: 13px 15px 16px; }
+    .ptype { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
+    .type-tag { font-size: .62rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; letter-spacing: .04em; text-transform: uppercase; }
+    .pset { font-size: .68rem; color: var(--muted); margin-bottom: 4px; letter-spacing: .03em; }
+    .pname { font-size: .92rem; font-weight: 600; color: var(--white); line-height: 1.3; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .pdetail { font-size: .72rem; color: var(--muted); margin-bottom: 10px; }
+    .pprice-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
+    .price-m { font-family: var(--display); font-size: 1.4rem; font-weight: 800; color: var(--white); }
+    .price-w { font-size: .8rem; color: var(--muted); text-decoration: line-through; }
+    .price-s { font-size: .67rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(46,204,113,.15); color: var(--green); }
+    .padd { width: 100%; padding: 10px; border: none; border-radius: 9px; background: var(--surface); color: var(--text); font-family: var(--display); font-size: .88rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .25s; display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .padd svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .padd:hover { background: var(--yellow); color: var(--void); }
+
+    /* PROMO */
+    .promo-wrap { max-width: 1440px; margin: 0 auto; padding: 0 36px 28px; }
+    .promo-card { background: linear-gradient(135deg, var(--surface), var(--deep)); border: 1px solid rgba(255,203,5,.2); border-radius: 18px; padding: 28px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; position: relative; overflow: hidden; }
+    .promo-card::before { content:''; position:absolute; top:-50px; right:-50px; width:220px; height:220px; background:radial-gradient(circle,rgba(255,203,5,.07) 0%,transparent 70%); }
+    .promo-left h3 { font-family: var(--display); font-size: 1.6rem; font-weight: 900; text-transform: uppercase; color: var(--yellow); letter-spacing: .03em; margin-bottom: 4px; }
+    .promo-left p { font-size: .88rem; color: var(--muted); }
+    .coin-box { display: flex; align-items: center; gap: 12px; background: var(--ydim); border: 1px solid rgba(255,203,5,.2); padding: 12px 20px; border-radius: 12px; }
+    .coin-n { font-family: var(--display); font-size: 2rem; font-weight: 900; color: var(--yellow); line-height: 1; }
+    .coin-l { font-size: .72rem; color: var(--muted); line-height: 1.4; }
+
+    /* REVIEWS */
+    .rev-wrap { max-width: 1440px; margin: 0 auto; padding: 0 36px 60px; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+    .sec-title { font-family: var(--display); font-size: 2rem; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; }
+    .sec-title span { color: var(--yellow); }
+    .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 16px; }
+    .rcard { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; transition: border-color .2s; }
+    .rcard:hover { border-color: rgba(255,203,5,.25); }
+    .rstars { display: flex; gap: 3px; margin-bottom: 10px; }
+    .rstar { font-size: .95rem; color: var(--yellow); }
+    .rstar.e { color: var(--edge); }
+    .rtext { font-size: .87rem; color: var(--text); font-style: italic; line-height: 1.65; margin-bottom: 12px; }
+    .rauth { font-weight: 700; font-size: .83rem; color: var(--white); }
+    .rprod { font-size: .7rem; color: var(--yellow); margin-top: 3px; }
+
+    /* FOOTER */
+    footer { background: var(--void); border-top: 1px solid var(--border); padding: 48px 36px 24px; }
+    .foot-inner { max-width: 1440px; margin: 0 auto; }
+    .foot-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border); }
+    .foot-brand p { font-size: .8rem; color: var(--muted); margin-top: .8rem; line-height: 1.7; max-width: 255px; }
+    .fcol h5 { font-family: var(--display); font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--yellow); margin-bottom: 1rem; }
+    .fcol a { display: block; font-size: .8rem; color: var(--muted); text-decoration: none; margin-bottom: .6rem; transition: color .2s; }
+    .fcol a:hover { color: var(--yellow); }
+    .foot-btm { padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .68rem; color: var(--muted); }
+
+    /* CART */
+    .cart-ov { position: fixed; inset: 0; background: rgba(0,0,0,.75); backdrop-filter: blur(6px); z-index: 600; visibility: hidden; opacity: 0; transition: .25s; }
+    .cart-ov.open { visibility: visible; opacity: 1; }
+    .cart-drawer { position: fixed; top: 0; right: -500px; width: 440px; max-width: 95vw; height: 100%; background: var(--panel); border-left: 1px solid var(--border); z-index: 601; transition: right .35s cubic-bezier(0.2, 0.9, 0.4, 1.1); display: flex; flex-direction: column; }
+    .cart-ov.open .cart-drawer { right: 0; }
+    .cart-hdr { padding: 20px 22px; background: var(--deep); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .cart-hdr h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .xbtn { background: var(--surface); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 8px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+    .xbtn:hover { background: var(--red); }
+    .cart-list { flex: 1; overflow-y: auto; padding: 14px; }
+    .ci { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+    .ci-img { width: 64px; height: 64px; object-fit: contain; background: var(--surface); border-radius: 10px; flex-shrink: 0; }
+    .ci-name { font-size: .84rem; font-weight: 600; color: var(--white); line-height: 1.3; margin-bottom: 3px; }
+    .ci-price { font-family: var(--display); font-size: 1rem; font-weight: 800; color: var(--yellow); }
+    .ci-qty { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+    .qbtn { width: 26px; height: 26px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .2s; font-size: .9rem; }
+    .qbtn:hover { background: var(--yellow); color: var(--void); border-color: var(--yellow); }
+    .qnum { font-size: .84rem; font-weight: 600; min-width: 20px; text-align: center; }
+    .rmbtn { background: none; border: none; color: var(--muted); cursor: pointer; margin-left: auto; transition: color .2s; padding: 4px; font-size: .8rem; }
+    .rmbtn:hover { color: var(--red); }
+    .cart-ft { padding: 18px 22px; border-top: 1px solid var(--border); background: var(--deep); }
+    .ctotal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .ctl { font-size: .84rem; color: var(--muted); }
+    .ctv { font-family: var(--display); font-size: 1.6rem; font-weight: 900; color: var(--white); }
+    .ckbtn { width: 100%; background: var(--yellow); color: var(--void); border: none; padding: 14px; font-family: var(--display); font-size: 1.1rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; border-radius: 10px; cursor: pointer; transition: all .25s; }
+    .ckbtn:hover { background: #FFD700; box-shadow: 0 8px 24px -6px rgba(255,203,5,.4); }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--panel); border: 1px solid rgba(255,203,5,.4); color: var(--yellow); padding: 11px 22px; border-radius: 10px; font-family: var(--display); font-size: .92rem; font-weight: 700; letter-spacing: .05em; z-index: 700; opacity: 0; transition: .25s; pointer-events: none; white-space: nowrap; backdrop-filter: blur(8px); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .shop { grid-template-columns: 1fr; }
+      .sidebar { display: flex; gap: 12px; flex-wrap: wrap; }
+      .sidebar .fcard { flex: 1; min-width: 200px; }
+      .trust-grid { grid-template-columns: repeat(2,1fr); }
+      .foot-top { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 768px) {
+      .hdr { padding: 0 20px; flex-wrap: wrap; height: auto; gap: 12px; padding: 12px 20px; }
+      .shop { padding: 20px; }
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-cards { display: none; }
+      .promo-wrap, .rev-wrap { padding-left: 20px; padding-right: 20px; }
+      footer { padding: 36px 20px 20px; }
+    }
+    @media (max-width: 480px) {
+      .prod-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>🎁 Free Shipping over $75</span><span class="dot">✦</span>
+    <span>📍 181 Hughes Rd, Madison AL</span><span class="dot">✦</span>
+    <span>✨ Earn 500 Collector Coins — write a Google review!</span><span class="dot">✦</span>
+    <span>🔥 New Scarlet & Violet drops weekly</span><span class="dot">✦</span>
+    <span>🃏 Giveaway every Friday on Instagram</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<header>
+  <div class="hdr">
+    <a href="#" class="logo">
+      <span class="logo-mark">POKE-COLLECT</span>
+      <span class="logo-sub">Trading Cards & Collectibles</span>
+    </a>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search Charizard, Pikachu, Booster Box…">
+      <button id="searchBtn">Search</button>
+    </div>
+    <div class="hdr-acts">
+      <a href="#" class="hbtn"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Account</a>
+      <button class="hbtn cart-hbtn" id="cartBtn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Cart <span class="cart-pill" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="cat-nav">
+  <div class="cat-inner">
+    <button class="ctab active" data-type="all">All Cards</button>
+    <button class="ctab" data-type="Charizard">Charizard</button>
+    <button class="ctab" data-type="Pikachu">Pikachu</button>
+    <button class="ctab" data-type="Mewtwo">Mewtwo</button>
+    <button class="ctab" data-type="Rayquaza">Rayquaza</button>
+    <button class="ctab" data-type="Umbreon">Umbreon</button>
+    <button class="ctab" data-type="Lucario">Lucario</button>
+    <button class="ctab" data-type="Eevee">Eevee</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-pill">🔥 Live Inventory</div>
+      <h1>Catch the<br><span>rarest</span><br>cards</h1>
+      <p>Real Pokémon TCG singles, booster boxes, and premium collections. Every card sourced directly, graded, and authenticated.</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-y">Shop Now →</a>
+        <a href="#" class="btn-o">Mystery Packs</a>
+      </div>
+    </div>
+    <div class="hero-cards" id="heroCards"></div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-grid">
+    <div class="trust-item"><div class="tico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="t-title">Free Shipping $75+</div><div class="t-sub">Fast US delivery</div></div></div>
+    <div class="trust-item"><div class="tico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="t-title">100% Authentic</div><div class="t-sub">Official licensed products</div></div></div>
+    <div class="trust-item"><div class="tico"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="t-title">Collector Coins</div><div class="t-sub">Earn rewards on every order</div></div></div>
+    <div class="trust-item"><div class="tico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="t-title">5★ Reviews</div><div class="t-sub">Thousands of collectors</div></div></div>
+  </div>
+</div>
+
+<div class="shop" id="shop">
+  <aside class="sidebar">
+    <div class="fcard"><h4><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Rarity</h4>
+      <div id="rarityFilters"><div class="fi"><input type="checkbox" value="VMAX"><label>VMAX / VSTAR</label></div><div class="fi"><input type="checkbox" value="V"><label>V Cards</label></div><div class="fi"><input type="checkbox" value="EX"><label>EX / GX</label></div><div class="fi"><input type="checkbox" value="Rare Holo"><label>Rare Holo</label></div></div>
+    </div>
+    <div class="fcard"><h4>Type</h4>
+      <div id="typeFilters"><div class="fi"><input type="checkbox" value="Fire"><label>🔥 Fire</label></div><div class="fi"><input type="checkbox" value="Water"><label>💧 Water</label></div><div class="fi"><input type="checkbox" value="Psychic"><label>🔮 Psychic</label></div><div class="fi"><input type="checkbox" value="Lightning"><label>⚡ Lightning</label></div><div class="fi"><input type="checkbox" value="Dragon"><label>🐲 Dragon</label></div><div class="fi"><input type="checkbox" value="Darkness"><label>🌑 Darkness</label></div></div>
+    </div>
+    <div class="fcard"><div class="fi"><input type="checkbox" id="saleOnly"><label>🔥 On Sale Only</label></div></div>
+  </aside>
+  <div>
+    <div class="grid-head"><div class="grid-title">Shop <span id="gridLabel">All Cards</span></div><select class="sort-sel" id="sortSel"><option value="default">Featured</option><option value="price-asc">Price: Low → High</option><option value="price-desc">Price: High → Low</option><option value="name">Name A–Z</option></select></div>
+    <div class="prod-grid" id="prodGrid"><div class="loading"><div class="spinner"></div><p>Loading iconic Pokémon cards…</p></div></div>
+  </div>
+</div>
+
+<div class="promo-wrap"><div class="promo-card"><div class="promo-left"><h3>✍️ Earn 500 Collector Coins</h3><p>Write a Google Review & email screenshot to support@poke-collect.com</p></div><div class="coin-box"><div><div class="coin-n">500</div><div class="coin-l">Collector<br>Coins</div></div></div></div></div>
+
+<div class="rev-wrap"><div class="sec-head"><div class="sec-title">Verified <span>Reviews</span></div></div><div class="rev-grid" id="revGrid"></div></div>
+
+<footer><div class="foot-inner"><div class="foot-top"><div class="foot-brand"><div class="logo-mark" style="font-size:1.4rem;">POKE-COLLECT</div><p>The #1 destination for Pokémon TCG singles, booster boxes, and collectibles. All products are authentic and officially licensed.</p></div><div class="fcol"><h5>Shop</h5><a href="#">Singles & Rares</a><a href="#">Booster Boxes</a><a href="#">Premium Collections</a><a href="#">Mystery Packs</a></div><div class="fcol"><h5>Account</h5><a href="#">My Account</a><a href="#">Collector Coins</a><a href="#">Order History</a></div><div class="fcol"><h5>Support</h5><a href="#">Contact Us</a><a href="#">Shipping Info</a><a href="#">Returns</a><a href="#">FAQ</a></div></div><div class="foot-btm"><span>© 2025 Poke-Collect · 181 Hughes Road, Suite 5, Madison AL 35758</span><span>Not affiliated with The Pokémon Company.</span></div></div></footer>
+
+<div class="cart-ov" id="cartOv"><div class="cart-drawer"><div class="cart-hdr"><h3>🃏 Your Cart</h3><button class="xbtn" id="closeCart">✕</button></div><div class="cart-list" id="cartList"><div style="text-align:center;padding:3rem;color:var(--muted)">Your cart is empty</div></div><div class="cart-ft"><div class="ctotal-row"><span class="ctl">Order Total</span><span class="ctv" id="cartTotal">$0.00</span></div><button class="ckbtn" id="checkoutBtn">Checkout →</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== PREMIUM POKEMON CARD DATA (Iconic cards with real art) ====================
+const CARD_DB = [
+  { id: "base-charizard", name: "Charizard", fullName: "Charizard Holo", set: "Base Set", rarity: "Rare Holo", types: ["Fire"], hp: 120, price: 299.99, sale: null, image: "https://images.pokemontcg.io/base1/4.png", bgGlow: true },
+  { id: "evs-umbreon", name: "Umbreon VMAX", fullName: "Umbreon VMAX Alt Art", set: "Evolving Skies", rarity: "Rare Holo VMAX", types: ["Darkness"], hp: 310, price: 429.99, sale: { was: 499.99, pct: 14 }, image: "https://images.pokemontcg.io/swsh7/102.png" },
+  { id: "swsh-pika", name: "Pikachu VMAX", fullName: "Pikachu VMAX Rainbow", set: "Vivid Voltage", rarity: "Rare Secret", types: ["Lightning"], hp: 310, price: 189.99, sale: null, image: "https://images.pokemontcg.io/swsh4/44.png" },
+  { id: "mewtwo-vstar", name: "Mewtwo VSTAR", fullName: "Mewtwo VSTAR", set: "Pokémon Go", rarity: "Rare Holo VSTAR", types: ["Psychic"], hp: 270, price: 47.99, sale: { was: 69.99, pct: 31 }, image: "https://images.pokemontcg.io/swshp/101.png" },
+  { id: "ray-vmax", name: "Rayquaza VMAX", fullName: "Rayquaza VMAX", set: "Evolving Skies", rarity: "Rare Holo VMAX", types: ["Dragon"], hp: 320, price: 179.99, sale: null, image: "https://images.pokemontcg.io/swsh7/110.png" },
+  { id: "lucario-v", name: "Lucario V", fullName: "Lucario V", set: "Chilling Reign", rarity: "Rare Holo V", types: ["Fighting"], hp: 210, price: 24.99, sale: null, image: "https://images.pokemontcg.io/swsh6/80.png" },
+  { id: "pika-celeb", name: "Pikachu", fullName: "Pikachu Celebrations", set: "Celebrations", rarity: "Rare Holo", types: ["Lightning"], hp: 60, price: 34.99, sale: { was: 49.99, pct: 30 }, image: "https://images.pokemontcg.io/smp/SM228.png" },
+  { id: "gyarados-gx", name: "Gyarados GX", fullName: "Gyarados GX", set: "Crimson Invasion", rarity: "Rare Holo GX", types: ["Water"], hp: 240, price: 19.99, sale: null, image: "https://images.pokemontcg.io/sm4/17.png" },
+  { id: "eevee-vmax", name: "Eevee VMAX", fullName: "Eevee VMAX", set: "Sword & Shield", rarity: "Rare Holo VMAX", types: ["Colorless"], hp: 300, price: 39.99, sale: null, image: "https://images.pokemontcg.io/swsh1/104.png" },
+  { id: "dragapult-vmax", name: "Dragapult VMAX", fullName: "Dragapult VMAX", set: "Rebel Clash", rarity: "Rare Holo VMAX", types: ["Psychic"], hp: 320, price: 29.99, sale: { was: 44.99, pct: 33 }, image: "https://images.pokemontcg.io/swsh2/98.png" },
+  { id: "blastoise-ex", name: "Blastoise EX", fullName: "Blastoise EX", set: "XY Base", rarity: "Rare Holo EX", types: ["Water"], hp: 180, price: 54.99, sale: null, image: "https://images.pokemontcg.io/xy1/29.png" },
+  { id: "venusaur-v", name: "Venusaur V", fullName: "Venusaur V", set: "Sword & Shield", rarity: "Rare Holo V", types: ["Grass"], hp: 220, price: 27.99, sale: null, image: "https://images.pokemontcg.io/swsh3/1.png" }
+];
+
+let ALL_CARDS = [];
+let cart = JSON.parse(localStorage.getItem('poke_cart') || '[]');
+let currentType = 'all';
+let filters = { rarities: [], types: [], search: '', saleOnly: false };
+
+function initCards() {
+  ALL_CARDS = CARD_DB.map(c => ({
+    ...c,
+    shopPrice: c.sale ? Math.round(c.sale.was * (1 - c.sale.pct/100) * 100)/100 : c.price,
+    shopWas: c.sale ? c.sale.was : null,
+    shopDiscount: c.sale ? `-${c.sale.pct}%` : null,
+    shopBadge: c.sale ? 'sale' : null
+  }));
+  document.getElementById('heroCards').innerHTML = ALL_CARDS.slice(0,3).map(c => `<div class="hcard"><img src="${c.image}" alt="${c.name}"></div>`).join('');
+  renderGrid();
+}
+
+function getFiltered() {
+  let arr = [...ALL_CARDS];
+  if (currentType !== 'all') arr = arr.filter(c => c.name.toLowerCase().includes(currentType.toLowerCase()));
+  if (filters.search) arr = arr.filter(c => c.name.toLowerCase().includes(filters.search.toLowerCase()) || c.set.toLowerCase().includes(filters.search.toLowerCase()));
+  if (filters.rarities.length) arr = arr.filter(c => filters.rarities.some(r => c.rarity.includes(r)));
+  if (filters.types.length) arr = arr.filter(c => c.types.some(t => filters.types.includes(t)));
+  if (filters.saleOnly) arr = arr.filter(c => c.shopBadge === 'sale');
+  const sort = document.getElementById('sortSel').value;
+  if (sort === 'price-asc') arr.sort((a,b) => a.shopPrice - b.shopPrice);
+  else if (sort === 'price-desc') arr.sort((a,b) => b.shopPrice - a.shopPrice);
+  else if (sort === 'name') arr.sort((a,b) => a.name.localeCompare(b.name));
+  return arr;
+}
+
+function renderGrid() {
+  const arr = getFiltered();
+  const grid = document.getElementById('prodGrid');
+  if (!arr.length) { grid.innerHTML = `<div class="loading"><p style="color:var(--muted)">No cards match your filters.</p></div>`; return; }
+  grid.innerHTML = arr.map(c => {
+    const badgeHtml = c.shopBadge ? `<div class="pbadge b-sale">${c.shopDiscount}</div>` : (c.rarity.includes('VMAX') || c.rarity.includes('VSTAR') ? `<div class="pbadge b-rare">${c.rarity.includes('VMAX')?'VMAX':'VSTAR'}</div>` : (c.rarity.includes('Secret') ? `<div class="pbadge b-rare">SECRET</div>` : `<div class="pbadge b-hot">${c.rarity.split(' ')[0]}</div>`));
+    const typeHtml = c.types.map(t => `<span class="type-tag" style="background:${t==='Fire'?'rgba(239,68,68,.2)':t==='Water'?'rgba(59,130,246,.2)':t==='Psychic'?'rgba(168,85,247,.2)':t==='Lightning'?'rgba(234,179,8,.2)':t==='Dragon'?'rgba(99,102,241,.2)':t==='Darkness'?'rgba(100,116,139,.25)':'rgba(255,255,255,.1)'};color:${t==='Fire'?'#f87171':t==='Water'?'#60a5fa':t==='Psychic'?'#c084fc':t==='Lightning'?'#facc15':t==='Dragon'?'#818cf8':t==='Darkness'?'#94a3b8':'#e2e8f0'}">${t}</span>`).join('');
+    const wasHtml = c.shopWas ? `<span class="price-w">$${c.shopWas.toFixed(2)}</span>` : '';
+    const saveHtml = c.shopDiscount ? `<span class="price-s">${c.shopDiscount}</span>` : '';
+    return `<div class="pcard" data-id="${c.id}"><button class="pwish" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><div class="pimg"><img src="${c.image}" alt="${c.name}" loading="lazy"></div><div class="pbody"><div class="ptype">${typeHtml}</div><div class="pset">${c.set} · ${c.hp} HP</div><div class="pname">${c.fullName || c.name}</div><div class="pdetail">${c.rarity}</div><div class="pprice-row">${wasHtml}<span class="price-m">$${c.shopPrice.toFixed(2)}</span>${saveHtml}</div><button class="padd add-btn" data-id="${c.id}"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Add to Cart</button></div></div>`;
+  }).join('');
+  grid.querySelectorAll('.add-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); addToCart(b.dataset.id); }));
+  grid.querySelectorAll('.pcard').forEach((el,i) => { el.style.opacity='0'; el.style.transform='translateY(20px)'; el.style.transition=`opacity .5s ease ${i*0.05}s, transform .5s ease ${i*0.05}s`; requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity='1';el.style.transform='translateY(0)';})); });
+}
+
+function addToCart(id) {
+  const card = ALL_CARDS.find(c => c.id === id); if (!card) return;
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty++; else cart.push({ id: card.id, qty: 1, name: card.name, price: card.shopPrice, img: card.image });
+  saveCart(); showToast(`✓ ${card.name} added`);
+}
+
+function updateQty(id, delta) {
+  const idx = cart.findIndex(i => i.id === id); if (idx < 0) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx,1);
+  saveCart();
+}
+
+function removeItem(id) { cart = cart.filter(i => i.id !== id); saveCart(); }
+function getTotal() { return cart.reduce((s,i) => s + i.price * i.qty, 0); }
+function saveCart() { localStorage.setItem('poke_cart', JSON.stringify(cart)); updateCartUI(); }
+
+function updateCartUI() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartCount').innerText = count;
+  const container = document.getElementById('cartList');
+  if (!cart.length) { container.innerHTML = `<div style="text-align:center;padding:3rem;color:var(--muted)">Your cart is empty</div>`; document.getElementById('cartTotal').innerText = '$0.00'; return; }
+  container.innerHTML = cart.map(i => `<div class="ci"><img class="ci-img" src="${i.img}" alt="${i.name}"><div style="flex:1"><div class="ci-name">${i.name}</div><div class="ci-price">$${i.price.toFixed(2)}</div><div class="ci-qty"><button class="qbtn" data-act="dec" data-id="${i.id}">−</button><span class="qnum">${i.qty}</span><button class="qbtn" data-act="inc" data-id="${i.id}">+</button></div></div><button class="rmbtn" data-id="${i.id}">✕</button></div>`).join('');
+  document.getElementById('cartTotal').innerText = `$${getTotal().toFixed(2)}`;
+  container.querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => updateQty(b.dataset.id, b.dataset.act === 'inc' ? 1 : -1)));
+  container.querySelectorAll('.rmbtn').forEach(b => b.addEventListener('click', () => removeItem(b.dataset.id)));
+}
+
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
+
+// Reviews
+const REVIEWS = [
+  { name:"Josh Bone", text:"Quick shipping and everything arrived in perfect condition. The Charizard is stunning!", product:"Charizard Base Set Holo", stars:5 },
+  { name:"Matt A.", text:"Best mystery pack out there. Pulled a Rainbow Rare Pikachu VMAX!", product:"Poke-Collect Mystery Pack", stars:5 },
+  { name:"Lucinda Gonzales-Torres", text:"The Umbreon VMAX Alt Art arrived in a perfect toploader. PSA 10 worthy.", product:"Umbreon VMAX Alt Art", stars:5 },
+  { name:"Dave Anderson", text:"Finally pulled the Charizard that completed my collection. Outstanding store!", product:"Charizard VMAX", stars:5 },
+  { name:"Nathan Petrin", text:"Service was perfect. Fast ship, well packaged, always coming back.", product:"Mega Venusaur ex Collection", stars:4 }
+];
+function renderReviews() {
+  document.getElementById('revGrid').innerHTML = REVIEWS.map(r => `<div class="rcard"><div class="rstars">${Array.from({length:5},(_,i)=>`<span class="rstar${i>=r.stars?' e':''}">★</span>`).join('')}</div><div class="rtext">"${r.text}"</div><div class="rauth">— ${r.name}</div><div class="rprod">${r.product}</div></div>`).join('');
+}
+
+// Event bindings
+document.getElementById('cartBtn').addEventListener('click', () => document.getElementById('cartOv').classList.add('open'));
+document.getElementById('closeCart').addEventListener('click', () => document.getElementById('cartOv').classList.remove('open'));
+document.getElementById('cartOv').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+document.getElementById('checkoutBtn').addEventListener('click', () => { if (!cart.length) { showToast('Cart is empty!'); return; } showToast(`✅ Order placed! $${getTotal().toFixed(2)} — Thank you!`); cart = []; saveCart(); document.getElementById('cartOv').classList.remove('open'); });
+document.getElementById('searchBtn').addEventListener('click', () => { filters.search = document.getElementById('searchInput').value; renderGrid(); });
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') { filters.search = e.target.value; renderGrid(); } });
+document.getElementById('sortSel').addEventListener('change', renderGrid);
+document.querySelectorAll('.ctab').forEach(tab => tab.addEventListener('click', () => { document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active')); tab.classList.add('active'); currentType = tab.dataset.type; document.getElementById('gridLabel').textContent = tab.textContent; renderGrid(); }));
+document.querySelectorAll('#rarityFilters input').forEach(cb => cb.addEventListener('change', () => { filters.rarities = [...document.querySelectorAll('#rarityFilters input:checked')].map(x => x.value); renderGrid(); }));
+document.querySelectorAll('#typeFilters input').forEach(cb => cb.addEventListener('change', () => { filters.types = [...document.querySelectorAll('#typeFilters input:checked')].map(x => x.value); renderGrid(); }));
+document.getElementById('saleOnly').addEventListener('change', e => { filters.saleOnly = e.target.checked; renderGrid(); });
+
+initCards(); renderReviews(); updateCartUI();
+</script>
+</body>
+</html>
